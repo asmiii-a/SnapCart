@@ -90,6 +90,9 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
+        'OPTIONS': {
+            'ssl': {'ssl': {}}
+        } if os.getenv('DB_HOST') not in ('localhost', '127.0.0.1') else {},
     }
 }
 
