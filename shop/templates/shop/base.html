@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SnapCart | Online Shopping{% endblock %}</title>
+
+    {% load static %}
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- SnapCart CSS -->
+    <link rel="stylesheet" href="{% static 'shop/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/a.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+
+        .snap-navbar > .container-fluid {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 12px;
+        }
+
+        .nav-top-row {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        /* CART COUNT */
+
+        .cart-icon-link {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .cart-icon-link > i {
+            display: block;
+            line-height: 1;
+        }
+
+        .cart-icon-link .cart-count {
+            position: absolute !important;
+            top: -9px !important;
+            right: -10px !important;
+            left: auto !important;
+            bottom: auto !important;
+            width: 19px;
+            height: 19px;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: #ff9900;
+            color: #172337;
+            border: 2px solid #172337;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* SEARCH BAR */
+
+        .nav-search {
+            display: flex !important;
+            align-items: center;
+            flex: 1 1 300px;
+            min-width: 180px;
+            max-width: 520px;
+            height: 44px;
+            margin: 0 12px;
+            background: #ffffff;
+            border: 2px solid #ff9900;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .nav-search:focus-within {
+            box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.18);
+            border-color: #ff9900;
+        }
+
+        .nav-search select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            min-width: 115px;
+            max-width: 135px;
+            height: 100%;
+            padding: 0 30px 0 12px;
+            border: none;
+            border-right: 1px solid #d5d9d9;
+            border-radius: 0;
+            background-color: #f1f3f5;
+            color: #26364a;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath fill='%2334465e' d='M3.2 5.5 8 10.3l4.8-4.8 1.2 1.2-6 6-6-6z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .nav-search select:focus {
+            outline: none;
+        }
+
+        .nav-search select option {
+            background: #ffffff;
+            color: #26364a;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .nav-search input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0 13px;
+            border: none;
+            outline: none;
+            background: #ffffff;
+            color: #26364a;
+            font-size: 14px;
+        }
+
+        .nav-search input::placeholder {
+            color: #87919e;
+        }
+
+        .nav-search button {
+            width: 48px;
+            min-width: 48px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: #ff9900;
+            color: #172337;
+            font-size: 19px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .nav-search button:hover {
+            background: #f7ca00;
+        }
+
+        /* NAVIGATION COLLAPSE */
+
+        .snap-navbar .navbar-collapse {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        /* BACK TO TOP */
+
+        .common-back-to-top {
+            width: 100%;
+            background-color: #34465e;
+            text-align: center;
+            padding: 13px 0;
+        }
+
+        .common-back-to-top a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .common-back-to-top a:hover {
+            color: #ffdc00;
+        }
+
+        /* ACCOUNT AND LOGOUT */
+
+        .nav-account-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-logout-form {
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logout-btn {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #8293a8;
+            border-radius: 50%;
+            background: #34465e;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .nav-logout-btn:hover {
+            background: #ff9900;
+            border-color: #ff9900;
+            color: #172337;
+        }
+
+        /* LOGOUT OVERLAY */
+
+        .logout-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(8, 17, 32, 0.48);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .logout-overlay.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .logout-modal {
+            width: 100%;
+            max-width: 390px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25),
+                        0 5px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(18px) scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .logout-overlay.show .logout-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .logout-modal-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f0;
+            color: #dc3545;
+            border-radius: 50%;
+            font-size: 27px;
+        }
+
+        .logout-modal h5 {
+            color: #172337;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .logout-modal p {
+            color: #687386;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 26px;
+        }
+
+        .logout-modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .logout-modal-buttons button {
+            flex: 1;
+            padding: 12px 10px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .cancel-logout {
+            background: #ffffff;
+            color: #34465e;
+            border: 1px solid #dce1e8;
+        }
+
+        .cancel-logout:hover {
+            background: #f1f3f6;
+        }
+
+        .confirm-logout {
+            background: #dc3545;
+            color: white;
+            border: 1px solid #dc3545;
+        }
+
+        .confirm-logout:hover {
+            background: #bb2d3b;
+            border-color: #bb2d3b;
+        }
+
+        /* CART TOAST */
+
+        .cart-toast {
+            position: fixed;
+            top: 85px;
+            right: 22px;
+            z-index: 1000000;
+            width: 350px;
+            max-width: calc(100% - 30px);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 18px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #e5eaf0;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16),
+                        0 3px 10px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(30px);
+            transition: opacity 0.35s ease,
+                        visibility 0.35s ease,
+                        transform 0.35s ease;
+        }
+
+        .cart-toast.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .cart-toast-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7f8ee;
+            color: #198754;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+
+        .cart-toast-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-toast-content h6 {
+            margin: 0 0 4px;
+            color: #172337;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .cart-toast-content p {
+            margin: 0;
+            color: #687386;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .cart-toast-close {
+            border: none;
+            background: transparent;
+            color: #87919e;
+            font-size: 16px;
+            cursor: pointer;
+            align-self: flex-start;
+            padding: 0 2px;
+        }
+
+        .cart-toast-close:hover {
+            color: #172337;
+        }
+
+        /* MOBILE NAVBAR */
+
+        @media (max-width: 991.98px) {
+            .snap-navbar > .container-fluid {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-top-row {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .mobile-nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .nav-search {
+                order: 2;
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: none;
+                height: 43px;
+                margin: 0;
+            }
+
+            .snap-navbar .navbar-collapse {
+                order: 3;
+                flex: 0 0 100%;
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .nav-search select {
+                min-width: 105px;
+                max-width: 115px;
+                font-size: 12px;
+            }
+
+            .nav-search input {
+                font-size: 13px;
+            }
+
+            .cart-icon-link .cart-count {
+                top: -8px !important;
+                right: -9px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-search {
+                height: 41px;
+                border-radius: 7px;
+            }
+
+            .nav-search select {
+                min-width: 88px;
+                max-width: 100px;
+                padding-left: 9px;
+                padding-right: 23px;
+                background-position: right 6px center;
+                font-size: 11px;
+            }
+
+            .nav-search input {
+                padding: 0 9px;
+                font-size: 12px;
+            }
+
+            .nav-search button {
+                width: 42px;
+                min-width: 42px;
+                font-size: 17px;
+            }
+
+            .logout-modal {
+                max-width: 350px;
+                padding: 28px 21px;
+                border-radius: 17px;
+            }
+
+            .logout-modal h5 {
+                font-size: 19px;
+            }
+
+            .cart-toast {
+                top: 75px;
+                right: 12px;
+                width: calc(100% - 24px);
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg snap-navbar">
+    <div class="container-fluid px-lg-4">
+
+        <div class="nav-top-row">
+            <a class="navbar-brand snap-logo" href="{% url 'home' %}">
+                Snap<span>Cart</span>
+            </a>
+
+            <div class="mobile-nav-actions">
+                <a href="{% url 'cart' %}" class="cart-icon-link" aria-label="Shopping Cart">
+                    <i class="bi bi-cart3"></i>
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="navbar-toggler premium-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#snapNavbar"
+                        aria-controls="snapNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="hamburger-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+
+        <div class="nav-search">
+            <select id="categorySelect"
+                    aria-label="Choose shopping category"
+                    onchange="navigateCategory(this.value)">
+
+                <option value="" selected disabled hidden>All</option>
+                <option value="{% url 'kurthi' %}">Women's Wear</option>
+                <option value="{% url 'menswear' %}">Men's Wear</option>
+                <option value="{% url 'gadgets' %}">Electronics</option>
+                <option value="{% url 'furniture' %}">Furniture</option>
+            </select>
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search SnapCart..."
+                   aria-label="Search products">
+
+            <button type="button" onclick="searchProducts()" aria-label="Search">
+                <i class="bi bi-search"></i>
+            </button>
+        </div>
+
+        <!-- COLLAPSIBLE NAVIGATION -->
+
+        <div class="collapse navbar-collapse" id="snapNavbar">
+
+            <div class="nav-delivery">
+                <i class="bi bi-geo-alt"></i>
+                <span>
+                    <small>Deliver to</small>
+                    <strong>India</strong>
+                </span>
+            </div>
+
+            <div class="desktop-nav-links">
+
+                {% if request.user.is_authenticated %}
+                    <div class="nav-account-group">
+                        <a href="#" class="nav-account-link">
+                            <small>
+                                Hello, {{ request.user.first_name|default:request.user.username }}
+                            </small>
+                            <strong>Account</strong>
+                        </a>
+
+                        <form action="{% url 'logout' %}" method="post" class="nav-logout-form">
+                            {% csrf_token %}
+                            <button type="button"
+                                    class="nav-logout-btn"
+                                    onclick="openLogoutPopup(this)"
+                                    title="Logout"
+                                    aria-label="Logout">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <a href="{% url 'signin' %}" class="nav-account-link">
+                        <small>Hello, Sign in</small>
+                        <strong>Account</strong>
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'orders' %}" class="nav-account-link">
+                    <small>My Shopping</small>
+                    <strong>Orders</strong>
+                </a>
+
+                <a href="{% url 'wishlist' %}" class="nav-account-link">
+                    <small>My Favourite</small>
+                    <strong>Wishlist</strong>
+                </a>
+            </div>
+
+            <a href="{% url 'cart' %}"
+               class="desktop-cart cart-icon-link"
+               aria-label="Shopping Cart">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <div class="mobile-menu-links">
+                {% if request.user.is_authenticated %}
+                    <a href="#">
+                        <i class="bi bi-person"></i>
+                        Hello, {{ request.user.first_name|default:request.user.username }}
+                    </a>
+
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="button"
+                                onclick="openLogoutPopup(this)"
+                                style="background:none; border:none; color:inherit; padding:10px 0; cursor:pointer;">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'signin' %}">
+                        <i class="bi bi-person"></i>
+                        Sign In / My Account
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'orders' %}">
+                    <i class="bi bi-box-seam"></i>
+                    Orders
+                </a>
+
+                <a href="{% url 'wishlist' %}">
+                    <i class="bi bi-heart"></i>
+                    Wishlist
+                </a>
+
+                <a href="{% url 'contact' %}">
+                    <i class="bi bi-headset"></i>
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+
+{% block content %}
+{% endblock %}
+
+<!-- BACK TO TOP -->
+
+{% block back_to_top %}
+<div class="common-back-to-top">
+    <a href="#top">↑ Back to top</a>
+</div>
+{% endblock %}
+
+<!-- LOGOUT POPUP -->
+
+<div class="logout-overlay" id="logoutOverlay">
+    <div class="logout-modal">
+        <div class="logout-modal-icon">
+            <i class="bi bi-box-arrow-right"></i>
+        </div>
+
+        <h5>Sign out of SnapCart?</h5>
+
+        <p>
+            Are you sure you want to sign out of your account?
+            You can always sign in again.
+        </p>
+
+        <div class="logout-modal-buttons">
+            <button type="button" class="cancel-logout" onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-logout" onclick="confirmLogout()">
+                Yes, Logout
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CART NOTIFICATION -->
+
+<div class="cart-toast" id="cartToast">
+    <div class="cart-toast-icon">
+        <i class="bi bi-check-lg" id="cartToastIcon"></i>
+    </div>
+
+    <div class="cart-toast-content">
+        <h6 id="cartToastTitle">Added to Cart</h6>
+        <p id="cartToastMessage">
+            Product added to your cart successfully!
+        </p>
+    </div>
+
+    <button type="button"
+            class="cart-toast-close"
+            onclick="hideCartToast()"
+            aria-label="Close notification">
+        <i class="bi bi-x-lg"></i>
+    </button>
+</div>
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* =================================
+   PRODUCT SEARCH
+================================= */
+
+function searchProducts() {
+    const searchInput = document.getElementById("searchInput");
+
+    if (!searchInput) {
+        console.error("Search input not found");
+        return;
+    }
+
+    const query = searchInput.value.trim();
+
+    if (!query) {
+        searchInput.focus();
+        return;
+    }
+
+    const searchUrl = "{% url 'search_products' %}?q=" + encodeURIComponent(query);
+
+    window.location.assign(searchUrl);
+}
+
+/* SEARCH USING ENTER */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchInput) {
+        searchInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchProducts();
+            }
+        });
+    }
+});
+
+/* =================================
+   LOAD CART COUNT
+================================= */
+
+function updateCartBadges(count) {
+    document.querySelectorAll(".cart-count").forEach(function (badge) {
+        badge.textContent = count;
+    });
+}
+
+async function loadCartCount() {
+    try {
+        const response = await fetch("{% url 'get_cart_data' %}", {
+            method: "GET",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            updateCartBadges(0);
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+            updateCartBadges(data.cart_count || 0);
+        }
+    } catch (error) {
+        console.error("Unable to load cart count:", error);
+    }
+}
+
+document.addEventListener("cart:updated", function (event) {
+    if (event.detail && typeof event.detail.count !== "undefined") {
+        updateCartBadges(event.detail.count);
+    }
+});
+
+/* =================================
+   NAVBAR INITIALIZATION
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadCartCount();
+
+    const snapNavbar = document.getElementById("snapNavbar");
+    const menuButton = document.querySelector(".premium-toggler");
+
+    if (snapNavbar && menuButton) {
+        snapNavbar.addEventListener("show.bs.collapse", function () {
+            menuButton.classList.add("active");
+            menuButton.setAttribute("aria-expanded", "true");
+        });
+
+        snapNavbar.addEventListener("hide.bs.collapse", function () {
+            menuButton.classList.remove("active");
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    }
+});
+
+/* =================================
+   CATEGORY NAVIGATION
+================================= */
+
+function navigateCategory(url) {
+    if (url) {
+        window.location.href = url;
+    }
+}
+
+/* =================================
+   LOGOUT POPUP
+================================= */
+
+let selectedLogoutForm = null;
+
+function openLogoutPopup(button) {
+    selectedLogoutForm = button.closest("form");
+
+    document.getElementById("logoutOverlay").classList.add("show");
+}
+
+function closeLogoutPopup() {
+    document.getElementById("logoutOverlay").classList.remove("show");
+    selectedLogoutForm = null;
+}
+
+function confirmLogout() {
+    if (selectedLogoutForm) {
+        selectedLogoutForm.submit();
+    }
+}
+
+const logoutOverlay = document.getElementById("logoutOverlay");
+
+if (logoutOverlay) {
+    logoutOverlay.addEventListener("click", function (event) {
+        if (event.target === this) {
+            closeLogoutPopup();
+        }
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeLogoutPopup();
+    }
+});
+
+/* =================================
+   CART TOAST NOTIFICATION
+================================= */
+
+let cartToastTimer;
+
+function showCartToast(title, message, type) {
+    const toast = document.getElementById("cartToast");
+    const toastTitle = document.getElementById("cartToastTitle");
+    const toastMessage = document.getElementById("cartToastMessage");
+    const toastIcon = document.getElementById("cartToastIcon");
+    const iconBox = document.querySelector(".cart-toast-icon");
+
+    if (!toast || !iconBox) return;
+
+    const notificationType = type || "success";
+
+    if (notificationType === "error") {
+        iconBox.style.background = "#fff0f0";
+        iconBox.style.color = "#dc3545";
+        toastIcon.className = "bi bi-exclamation-circle";
+    } else {
+        iconBox.style.background = "#e7f8ee";
+        iconBox.style.color = "#198754";
+        toastIcon.className = "bi bi-check-lg";
+    }
+
+    toastTitle.textContent = title || "SnapCart";
+    toastMessage.textContent = message || "Your action was completed successfully.";
+
+    toast.classList.add("show");
+
+    clearTimeout(cartToastTimer);
+
+    cartToastTimer = setTimeout(function () {
+        hideCartToast();
+    }, 3000);
+}
+
+function hideCartToast() {
+    const toast = document.getElementById("cartToast");
+
+    if (toast) {
+        toast.classList.remove("show");
+    }
+
+    clearTimeout(cartToastTimer);
+}
+
+/* =================================
+   ALERT TO PREMIUM TOAST
+================================= */
+
+window.alert = function (message) {
+    const text = String(message);
+    const lowerMessage = text.toLowerCase();
+
+    if (
+        lowerMessage.includes("added to cart") ||
+        lowerMessage.includes("added to your cart")
+    ) {
+        showCartToast(
+            "Added to Cart",
+            "Product added to your cart successfully!",
+            "success"
+        );
+    } else if (
+        lowerMessage.includes("removed") ||
+        lowerMessage.includes("deleted")
+    ) {
+        showCartToast(
+            "Updated Successfully",
+            text,
+            "success"
+        );
+    } else if (lowerMessage.includes("success")) {
+        showCartToast(
+            "Successful",
+            text,
+            "success"
+        );
+    } else {
+        showCartToast(
+            "SnapCart Notification",
+            text,
+            "error"
+        );
+    }
+};
+
+</script>
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+</html>

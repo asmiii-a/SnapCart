@@ -1,0 +1,516 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | SnapCart{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+
+<div class="contact-page">
+
+    <!-- SIDE HOME BUTTON -->
+    <a href="{% url 'home' %}"
+       class="contact-back"
+       title="Back to Home"
+       aria-label="Back to Home">
+
+        <i class="bi bi-arrow-left"></i>
+
+    </a>
+
+
+    <!-- HERO SECTION -->
+    <section class="contact-hero">
+
+        <div class="contact-hero-content">
+
+            <div class="contact-label">
+                WE ARE HERE FOR YOU
+            </div>
+
+            <h1>Let's Connect With Us</h1>
+
+            <p>
+                At SnapCart, your experience matters to us.
+                Whether you have a question about an order,
+                need assistance with a product, or simply want
+                to share your feedback, our support team is here
+                to make your shopping experience better.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <div class="contact-container">
+
+
+        <!-- SUPPORT OPTIONS -->
+        <section class="contact-section">
+
+            <div class="contact-heading">
+
+                <span>Get In Touch</span>
+
+                <h2>We're Just A Message Away</h2>
+
+                <p>
+                    Choose the most convenient way to reach us.
+                    We would be happy to assist you with your
+                    questions, concerns, and shopping needs.
+                </p>
+
+            </div>
+
+
+            <div class="support-grid">
+
+
+                <!-- CUSTOMER SUPPORT -->
+                <div class="support-card" id="customer-support">
+
+                    <div class="support-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+
+                    <h3>Customer Support</h3>
+
+                    <p>
+                        Need help with your shopping experience?
+                        Contact our customer support team for
+                        assistance with orders, products,
+                        delivery information, and general queries.
+                    </p>
+
+                    <a href="tel:7708127225" class="support-link">
+
+                        <i class="bi bi-telephone"></i>
+
+                        +91 77081 27225
+
+                    </a>
+
+                </div>
+
+
+                <!-- EMAIL SUPPORT -->
+                <div class="support-card" id="email-support">
+
+                    <div class="support-icon">
+                        <i class="bi bi-envelope-paper"></i>
+                    </div>
+
+                    <h3>Email Support</h3>
+
+                    <p>
+                        Have a detailed question or need to share
+                        something with us? Send us an email and
+                        our team will get back to you.
+                    </p>
+
+                    <a href="mailto:asmithaerl2112004@gmail.com"
+                       class="support-link">
+
+                        <i class="bi bi-envelope"></i>
+
+                        asmithaerl2112004@gmail.com
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="support-note">
+
+                <i class="bi bi-info-circle"></i>
+
+                <div>
+
+                    <h4>We're Happy To Help</h4>
+
+                    <p>
+                        For faster assistance, please include
+                        your order details when contacting us
+                        about an existing purchase. This helps
+                        us understand your concern and guide you
+                        more effectively.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ENQUIRY FORM -->
+        <section class="enquiry-section" id="send-enquiry">
+
+            <div class="enquiry-wrapper">
+
+
+                <!-- LEFT INFORMATION -->
+                <div class="enquiry-info">
+
+                    <div class="small-title">
+                        SEND US A MESSAGE
+                    </div>
+
+                    <h2>
+                        We'd Love To Hear From You.
+                    </h2>
+
+                    <p>
+                        Your feedback and questions help us
+                        improve. Fill in the form and tell us
+                        how we can assist you.
+                    </p>
+
+
+                    <div class="enquiry-benefits">
+
+                        <div class="enquiry-benefit">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            <div>
+                                Dedicated customer assistance
+                            </div>
+
+                        </div>
+
+
+                        <div class="enquiry-benefit">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            <div>
+                                Support for product and order queries
+                            </div>
+
+                        </div>
+
+
+                        <div class="enquiry-benefit">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            <div>
+                                A simple way to share feedback
+                            </div>
+
+                        </div>
+
+
+                        <div class="enquiry-benefit">
+
+                            <i class="bi bi-check-circle"></i>
+
+                            <div>
+                                Your message matters to us
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT FORM -->
+                <div class="enquiry-form-area">
+
+                    <h3>Send An Enquiry</h3>
+
+                    <p class="form-description">
+                        Please provide your details below.
+                    </p>
+
+
+                    {% if success_message %}
+
+                        <div class="contact-success">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            {{ success_message }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <form method="POST"
+                          action="{% url 'contact' %}"
+                          class="contact-form">
+
+                        {% csrf_token %}
+
+
+                        <label for="contact-name">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            id="contact-name"
+                            class="form-control"
+                            placeholder="Enter your full name"
+                            maxlength="150"
+                            required
+                        >
+
+
+                        <label for="contact-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="contact-email"
+                            class="form-control"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+
+                        <label for="contact-subject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            id="contact-subject"
+                            class="form-control"
+                            placeholder="What is your enquiry about?"
+                            maxlength="200"
+                            required
+                        >
+
+
+                        <label for="contact-message">
+                            Your Message
+                        </label>
+
+                        <textarea
+                            name="message"
+                            id="contact-message"
+                            class="form-control"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+
+
+                        <button type="submit" class="contact-submit">
+
+                            <i class="bi bi-send me-2"></i>
+
+                            Submit Enquiry
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- WHY CONTACT SNAPCART -->
+        <section class="contact-section">
+
+            <div class="contact-heading">
+
+                <span>The SnapCart Promise</span>
+
+                <h2>Why Reach Out To Us?</h2>
+
+                <p>
+                    We believe good customer service is an
+                    important part of a great shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="why-grid">
+
+
+                <div class="why-card">
+
+                    <i class="bi bi-chat-heart"></i>
+
+                    <h4>Customer First</h4>
+
+                    <p>
+                        We value every customer and every
+                        question. Your experience is important
+                        to us.
+                    </p>
+
+                </div>
+
+
+                <div class="why-card">
+
+                    <i class="bi bi-bag-check"></i>
+
+                    <h4>Shopping Assistance</h4>
+
+                    <p>
+                        Get guidance for product enquiries,
+                        order-related questions, and shopping
+                        support.
+                    </p>
+
+                </div>
+
+
+                <div class="why-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h4>We Value Your Trust</h4>
+
+                    <p>
+                        We appreciate your trust and aim to
+                        make every interaction clear and helpful.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FAQ -->
+        <section class="contact-section">
+
+            <div class="contact-heading">
+
+                <span>Helpful Information</span>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <p>
+                    Here are a few common questions that may
+                    help you find the information you need.
+                </p>
+
+            </div>
+
+
+            <div class="faq-list">
+
+
+                <div class="faq-item">
+
+                    <h4>
+                        <i class="bi bi-question-circle me-2"></i>
+                        How can I contact SnapCart?
+                    </h4>
+
+                    <p>
+                        You can contact us through our customer
+                        support phone number, email address,
+                        or the enquiry form available on this page.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <h4>
+                        <i class="bi bi-question-circle me-2"></i>
+                        How can I ask about my order?
+                    </h4>
+
+                    <p>
+                        You can reach our support team with
+                        your order details so we can better
+                        understand and assist with your enquiry.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <h4>
+                        <i class="bi bi-question-circle me-2"></i>
+                        Can I share feedback about SnapCart?
+                    </h4>
+
+                    <p>
+                        Absolutely! We welcome your suggestions,
+                        feedback, and ideas. You can share them
+                        using the enquiry form above.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <h4>
+                        <i class="bi bi-question-circle me-2"></i>
+                        What details should I include in an enquiry?
+                    </h4>
+
+                    <p>
+                        Please provide your name, email address,
+                        subject, and a clear description of your
+                        question or concern.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- BOTTOM CTA -->
+        <section class="contact-bottom">
+
+            <h2>Thank You For Choosing SnapCart</h2>
+
+            <p>
+                We're glad to be part of your shopping journey.
+                Have a question? We're always happy to hear from you.
+            </p>
+
+            <a href="#send-enquiry">
+                Contact Our Team
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </section>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

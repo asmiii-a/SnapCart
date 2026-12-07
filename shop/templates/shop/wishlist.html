@@ -1,0 +1,408 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | SnapCart{% endblock %}
+
+{% block content %}
+
+<style>
+.wishlist-page {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 20px 60px;
+    min-height: 55vh;
+}
+
+/* HEADER */
+
+.wishlist-heading {
+    margin-bottom: 18px;
+}
+
+.wishlist-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172337;
+}
+
+.wishlist-heading p {
+    color: #8993a1;
+    font-size: 14px;
+}
+
+/* BACK BUTTON */
+
+.wishlist-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    color: #253247;
+    border: 1px solid #e5e9ef;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.wishlist-back:hover {
+    background: #f7f8fa;
+    color: #172337;
+    border-color: #cfd5dd;
+}
+
+/* PRODUCT GRID */
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.wishlist-card {
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    transition: .25s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.07);
+}
+
+.wishlist-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    padding: 12px;
+    background: #fafafa;
+}
+
+.wishlist-info {
+    padding: 16px;
+}
+
+.wishlist-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #253247;
+    min-height: 38px;
+}
+
+.wishlist-price {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172337;
+    margin: 12px 0;
+}
+
+/* REMOVE BUTTON */
+
+.wishlist-remove {
+    width: 100%;
+    border: 1px solid #e4e8ee;
+    background: white;
+    color: #555f6e;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.wishlist-remove:hover {
+    background: #fff1f1;
+    color: #dc3545;
+    border-color: #f2caca;
+}
+
+.wishlist-remove:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* EMPTY WISHLIST */
+
+.wishlist-empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: #8993a1;
+}
+
+.wishlist-empty i {
+    font-size: 55px;
+    color: #d8dde5;
+}
+
+.wishlist-empty h3 {
+    color: #253247;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.wishlist-empty p {
+    font-size: 14px;
+}
+
+.wishlist-continue {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 24px;
+    background: white;
+    color: #253247;
+    border: 1px solid #e5e9ef;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.wishlist-continue:hover {
+    background: #f7f8fa;
+    color: #172337;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:576px) {
+    .wishlist-page {
+        margin-top: 28px;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .wishlist-card img {
+        height: 170px;
+    }
+
+    .wishlist-info {
+        padding: 11px;
+    }
+
+    .wishlist-info h3 {
+        font-size: 13px;
+    }
+
+    .wishlist-price {
+        font-size: 15px;
+    }
+}
+</style>
+
+
+<main class="wishlist-page">
+
+    <!-- HEADER -->
+
+    <div class="wishlist-heading">
+        <h2>My Wishlist</h2>
+        <p>Your saved favourite products</p>
+    </div>
+
+    <!-- BACK TO HOME -->
+
+    <a href="{% url 'home' %}" class="wishlist-back">
+        <i class="bi bi-arrow-left"></i>
+        Back to Home
+    </a>
+
+
+    <!-- WISHLIST PRODUCTS -->
+
+    <div class="wishlist-grid"
+         id="wishlistGrid"
+         {% if not items %}style="display:none;"{% endif %}>
+
+        {% for item in items %}
+
+        <div class="wishlist-card" id="wishlist-{{ item.id }}">
+
+            <img
+                src="{% static 'shop/images/' %}{{ item.product_image }}"
+                alt="{{ item.product_name }}"
+            >
+
+            <div class="wishlist-info">
+
+                <h3>{{ item.product_name }}</h3>
+
+                <div class="wishlist-price">
+                    ₹{{ item.price }}
+                </div>
+
+                <button
+                    class="wishlist-remove"
+                    type="button"
+                    onclick="removeWishlistItem({{ item.id }}, this)"
+                >
+                    <i class="bi bi-trash3"></i>
+                    Remove from Wishlist
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- EMPTY MESSAGE -->
+
+    <div class="wishlist-empty"
+         id="wishlistEmpty"
+         {% if items %}style="display:none;"{% endif %}>
+
+        <i class="bi bi-heart"></i>
+
+        <h3>Your Wishlist is Empty</h3>
+
+        <p>Products you save will appear here.</p>
+
+        <a href="{% url 'home' %}" class="wishlist-continue">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- CSRF TOKEN -->
+
+<form id="csrf-form" style="display:none;">
+    {% csrf_token %}
+</form>
+
+
+<script>
+
+// GET CSRF COOKIE
+
+function getWishlistCookie(name) {
+
+    let value = null;
+
+    if (document.cookie && document.cookie !== "") {
+
+        document.cookie.split(";").forEach(cookie => {
+
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(name + "=")) {
+
+                value = decodeURIComponent(
+                    cookie.substring(name.length + 1)
+                );
+
+            }
+
+        });
+
+    }
+
+    return value;
+}
+
+
+// REMOVE WISHLIST PRODUCT
+
+async function removeWishlistItem(itemId, button) {
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+    button.innerHTML = "Removing...";
+
+    try {
+
+        const response = await fetch(
+            "{% url 'remove_from_wishlist' %}",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": getWishlistCookie("csrftoken")
+                },
+
+                body: new URLSearchParams({
+                    item_id: itemId
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+
+            window.location.href = "{% url 'signin' %}";
+            return;
+
+        }
+
+        if (!response.ok || !data.success) {
+
+            alert(data.message || "Unable to remove product.");
+
+            button.disabled = false;
+            button.innerHTML =
+                '<i class="bi bi-trash3"></i> Remove from Wishlist';
+
+            return;
+
+        }
+
+        // REMOVE PRODUCT CARD
+
+        const card = document.getElementById(
+            "wishlist-" + itemId
+        );
+
+        if (card) {
+            card.remove();
+        }
+
+        // CHECK REMAINING PRODUCTS
+
+        const grid = document.getElementById("wishlistGrid");
+
+        if (grid.children.length === 0) {
+
+            grid.style.display = "none";
+
+            document.getElementById(
+                "wishlistEmpty"
+            ).style.display = "block";
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("Wishlist Error:", error);
+
+        alert("Something went wrong. Please try again.");
+
+        button.disabled = false;
+
+        button.innerHTML =
+            '<i class="bi bi-trash3"></i> Remove from Wishlist';
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

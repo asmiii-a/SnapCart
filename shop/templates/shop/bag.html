@@ -1,0 +1,387 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Bags - SnapCart{% endblock %}
+
+{% block content %}
+
+<main class="kurthi-main">
+
+    <div class="kurthi-header">
+        <div class="kurthi-heading-group">
+
+            <a href="{% url 'home' %}"
+               class="back-main"
+               aria-label="Back to Home"
+               title="Back to Home">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+
+            <div>
+                <h1>Stylish Bags</h1>
+                <p>Explore stylish and cute Bags</p>
+            </div>
+
+        </div>
+
+        <select id="sortSelect" class="kurthi-filter" onchange="sortProducts()">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="row g-4" id="productContainer">
+
+        {% for product in products %}
+
+        <div class="col-6 col-sm-6 col-lg-3 product-item"
+             data-price="{{ product.price }}"
+             data-product-id="{{ product.id }}">
+
+            <div class="kurthi-card">
+
+                <div class="kurthi-image-box">
+
+                    <span class="kurthi-badge">{{ product.offer }}</span>
+
+                    <button type="button"
+                            class="wishlist"
+                            data-product-id="{{ product.id }}"
+                            onclick="toggleWishlist(this)">
+
+                        <i class="bi bi-heart"></i>
+
+                    </button>
+
+                    <img src="{% static 'shop/images/' %}{{ product.image }}"
+                         alt="{{ product.name }}">
+
+                </div>
+
+                <div class="kurthi-body">
+
+                    <h5>{{ product.name }}</h5>
+
+                    <div class="kurthi-rating">
+                        ★★★★☆
+                        <span>{{ product.rating }}</span>
+                    </div>
+
+                    <div class="kurthi-price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <p class="delivery">FREE Delivery</p>
+
+                    <button type="button"
+                            class="kurthi-add-cart"
+                            onclick="addToCart({{ product.id }}, this)">
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No bags available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<!-- CSRF TOKEN -->
+<form id="csrfForm" style="display:none;">
+    {% csrf_token %}
+</form>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+/* ================= CSRF TOKEN ================= */
+
+function getCSRFToken() {
+    const csrfInput = document.querySelector(
+        '#csrfForm [name=csrfmiddlewaretoken]'
+    );
+
+    return csrfInput ? csrfInput.value : '';
+}
+
+
+/* ================= ADD TO CART ================= */
+
+async function addToCart(productId, button) {
+
+    try {
+
+        const response = await fetch("{% url 'add_to_cart' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: new URLSearchParams({
+                product_id: productId
+            })
+        });
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            return;
+        }
+
+        if (response.status === 401) {
+            window.location.href = "{% url 'signin' %}";
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            const cartCount = document.querySelector(".cart-count");
+
+            if (cartCount && data.cart_count !== undefined) {
+                cartCount.textContent = data.cart_count;
+            }
+
+            alert("Product added to cart successfully!");
+
+        } else {
+
+            alert(data.message || "Unable to add product to cart.");
+
+        }
+
+    } catch (error) {
+
+        console.error("Cart Error:", error);
+        alert("Something went wrong. Please try again.");
+
+    }
+
+}
+
+
+/* ================= WISHLIST BUTTON STATE ================= */
+
+function setWishlistButtonState(button, isActive) {
+
+    const icon = button.querySelector("i");
+
+    if (!icon) return;
+
+    if (isActive) {
+
+        button.classList.add("active");
+        icon.classList.remove("bi-heart");
+        icon.classList.add("bi-heart-fill");
+
+    } else {
+
+        button.classList.remove("active");
+        icon.classList.remove("bi-heart-fill");
+        icon.classList.add("bi-heart");
+
+    }
+
+}
+
+
+/* ================= LOAD WISHLIST HEARTS ================= */
+
+async function loadWishlistHearts() {
+
+    try {
+
+        const response = await fetch("{% url 'get_wishlist_data' %}");
+
+        if (response.redirected || !response.ok) return;
+
+        const data = await response.json();
+
+        if (!data.success) return;
+
+        const wishlistIds = data.product_ids.map(String);
+
+        document.querySelectorAll(".wishlist").forEach(button => {
+
+            const productId = button.dataset.productId;
+
+            setWishlistButtonState(
+                button,
+                wishlistIds.includes(String(productId))
+            );
+
+        });
+
+    } catch (error) {
+
+        console.error("Wishlist Load Error:", error);
+
+    }
+
+}
+
+
+/* ================= ADD / REMOVE WISHLIST ================= */
+
+async function toggleWishlist(button) {
+
+    const productId = button.dataset.productId;
+
+    if (!productId) return;
+
+    const isActive = button.classList.contains("active");
+
+    const url = isActive
+        ? "{% url 'remove_from_wishlist' %}"
+        : "{% url 'add_to_wishlist' %}";
+
+    try {
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: new URLSearchParams({
+                product_id: productId
+            })
+        });
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            return;
+        }
+
+        if (response.status === 401) {
+            window.location.href = "{% url 'signin' %}";
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            setWishlistButtonState(button, !isActive);
+
+        } else {
+
+            alert(data.message || "Unable to update wishlist.");
+
+        }
+
+    } catch (error) {
+
+        console.error("Wishlist Error:", error);
+        alert("Something went wrong. Please try again.");
+
+    }
+
+}
+
+
+/* ================= SEARCH PRODUCTS ================= */
+
+function searchProducts() {
+
+    const searchInput = document.getElementById("searchInput");
+
+    if (!searchInput) return;
+
+    const search = searchInput.value.toLowerCase();
+
+    const products = document.querySelectorAll(".product-item");
+
+    products.forEach(product => {
+
+        const text = product.innerText.toLowerCase();
+
+        product.style.display = text.includes(search) ? "" : "none";
+
+    });
+
+}
+
+
+/* ================= SORT PRODUCTS ================= */
+
+function sortProducts() {
+
+    const container = document.getElementById("productContainer");
+
+    const products = Array.from(
+        container.querySelectorAll(".product-item")
+    );
+
+    const value = document.getElementById("sortSelect").value;
+
+    if (value === "low") {
+
+        products.sort((a, b) =>
+            Number(a.dataset.price) - Number(b.dataset.price)
+        );
+
+    } else if (value === "high") {
+
+        products.sort((a, b) =>
+            Number(b.dataset.price) - Number(a.dataset.price)
+        );
+
+    }
+
+    products.forEach(product => container.appendChild(product));
+
+}
+
+
+/* ================= PAGE LOAD ================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadWishlistHearts();
+
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchProducts();
+            }
+
+        });
+
+    }
+
+});
+
+
+/* ================= BACK BUTTON WISHLIST SYNC ================= */
+
+window.addEventListener("pageshow", function() {
+
+    loadWishlistHearts();
+
+});
+
+</script>
+
+{% endblock %}

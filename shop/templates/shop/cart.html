@@ -1,0 +1,1447 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}My Cart | SnapCart{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =================================
+   CART PAGE
+================================= */
+
+.cart-page {
+    background: #f5f6f8;
+    min-height: 75vh;
+    padding: 45px 20px 65px;
+}
+
+.cart-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.cart-heading {
+    margin-bottom: 30px;
+}
+
+.cart-heading h2 {
+    color: #172337;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.cart-heading p {
+    color: #788394;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   CART LAYOUT
+================================= */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 25px;
+    align-items: start;
+}
+
+.cart-products,
+.cart-summary {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(25,40,60,.05);
+    min-width: 0;
+}
+
+.cart-section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #172337;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f3;
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   CART PRODUCT
+================================= */
+
+.cart-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.cart-product-image {
+    width: 115px;
+    height: 125px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #f7f8fa;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.cart-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-product-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172337;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.cart-product-info p {
+    color: #7b8491;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.cart-product-price {
+    font-size: 17px;
+    font-weight: 750;
+    color: #172337;
+    white-space: nowrap;
+}
+
+
+/* =================================
+   QUANTITY CONTROL
+================================= */
+
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.quantity-control button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: #f5f6f8;
+    color: #34465e;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background: #ffedcf;
+}
+
+.quantity-control button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.quantity-control span {
+    min-width: 38px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   REMOVE BUTTON
+================================= */
+
+.remove-item {
+    display: block;
+    border: none;
+    background: none;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+    padding: 0;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.remove-item:hover {
+    color: #a71d2a;
+}
+
+
+/* =================================
+   CART SUMMARY
+================================= */
+
+.cart-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    color: #667386;
+    font-size: 14px;
+}
+
+.summary-row strong {
+    color: #34465e;
+    font-weight: 650;
+    text-align: right;
+}
+
+.summary-total {
+    border-top: 1px solid #edf0f3;
+    padding-top: 18px;
+    color: #172337;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.summary-total span:last-child {
+    white-space: nowrap;
+}
+
+
+/* =================================
+   BUY NOW BUTTON
+================================= */
+
+.cart-checkout-btn {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    background: #ff9900;
+    color: #172337;
+    font-size: 15px;
+    font-weight: 750;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.cart-checkout-btn:hover {
+    background: #e68a00;
+    transform: translateY(-2px);
+}
+
+.checkout-note {
+    color: #87919e;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   CONTINUE SHOPPING
+================================= */
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 22px;
+    color: #34465e;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.continue-shopping:hover {
+    color: #ff9900;
+}
+
+
+/* =================================
+   EMPTY CART
+================================= */
+
+.cart-empty {
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.cart-empty i {
+    font-size: 55px;
+    color: #c5ccd5;
+}
+
+.cart-empty h3 {
+    margin-top: 18px;
+    font-weight: 750;
+    color: #172337;
+}
+
+.cart-empty p {
+    color: #8490a0;
+}
+
+.cart-empty a {
+    display: inline-block;
+    margin-top: 15px;
+    background: #ff9900;
+    color: #172337;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+/* =================================
+   DELETE CONFIRMATION OVERLAY
+================================= */
+
+.delete-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(8, 17, 32, .48);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.delete-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 390px;
+
+    background: #fff;
+    border: 1px solid #f0f1f3;
+    border-radius: 19px;
+
+    padding: 32px 27px;
+
+    text-align: center;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.22);
+
+    transform: translateY(15px) scale(.96);
+    transition: transform .25s ease;
+}
+
+.delete-overlay.show .delete-modal {
+    transform: translateY(0) scale(1);
+}
+
+.delete-modal-icon {
+    width: 62px;
+    height: 62px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #dc3545;
+
+    font-size: 25px;
+}
+
+.delete-modal h4 {
+    color: #172337;
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.delete-modal p {
+    color: #788394;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.delete-modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.delete-modal-buttons button {
+    flex: 1;
+    padding: 12px 9px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.cancel-delete {
+    background: #fff;
+    color: #34465e;
+    border: 1px solid #dce2e9;
+}
+
+.cancel-delete:hover {
+    background: #f5f6f8;
+}
+
+.confirm-delete {
+    background: #dc3545;
+    color: #fff;
+    border: 1px solid #dc3545;
+}
+
+.confirm-delete:hover {
+    background: #bb2d3b;
+}
+
+.confirm-delete:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* =================================
+   PREMIUM CART TOAST
+================================= */
+
+.cart-toast {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 1000000;
+
+    width: 350px;
+    max-width: calc(100% - 30px);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 13px;
+
+    box-shadow: 0 12px 40px rgba(20,35,55,.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+
+    transition: .25s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cart-toast-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f7ee;
+    color: #198754;
+
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.cart-toast-icon.error {
+    background: #fff0f0;
+    color: #dc3545;
+}
+
+.cart-toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-toast-content strong {
+    display: block;
+    color: #172337;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.cart-toast-content span {
+    color: #788394;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.cart-toast-close {
+    border: none;
+    background: none;
+    color: #8993a1;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media(max-width: 850px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media(max-width: 520px) {
+
+    .cart-page {
+        padding: 28px 12px 45px;
+    }
+
+    .cart-heading {
+        margin-bottom: 20px;
+    }
+
+    .cart-heading h2 {
+        font-size: 25px;
+    }
+
+    .cart-heading p {
+        font-size: 13px;
+    }
+
+    .cart-layout {
+        gap: 16px;
+    }
+
+    .cart-products,
+    .cart-summary {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .cart-section-title {
+        font-size: 16px;
+        padding-bottom: 14px;
+    }
+
+    .cart-product {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 12px;
+        padding: 17px 0;
+    }
+
+    .cart-product-image {
+        width: 78px;
+        height: 92px;
+        grid-row: 1 / span 2;
+        align-self: start;
+    }
+
+    .cart-product-info {
+        grid-column: 2;
+    }
+
+    .cart-product-info h4 {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 5px;
+    }
+
+    .cart-product-info p {
+        font-size: 11px;
+        margin-bottom: 9px;
+    }
+
+    .cart-product-price {
+        grid-column: 2;
+        font-size: 14px;
+        text-align: left;
+        margin-top: -5px;
+    }
+
+    .quantity-control button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .quantity-control span {
+        min-width: 34px;
+        font-size: 13px;
+    }
+
+    .remove-item {
+        font-size: 11px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+        margin: 15px 0;
+    }
+
+    .summary-total {
+        font-size: 17px;
+    }
+
+    .cart-checkout-btn {
+        padding: 13px;
+    }
+
+    .continue-shopping {
+        font-size: 12px;
+        margin-top: 18px;
+    }
+
+    .delete-modal {
+        max-width: 350px;
+        padding: 27px 20px;
+        border-radius: 17px;
+    }
+
+    .delete-modal h4 {
+        font-size: 18px;
+    }
+
+    .delete-modal-buttons {
+        gap: 9px;
+    }
+
+    .delete-modal-buttons button {
+        padding: 11px 7px;
+        font-size: 12px;
+    }
+
+    .cart-toast {
+        top: 12px;
+        right: 15px;
+    }
+
+}
+
+</style>
+
+
+<!-- =================================
+     CART PAGE CONTENT
+================================= -->
+
+<main class="cart-page">
+
+<div class="cart-container">
+
+    <div class="cart-heading">
+
+        <h2>Shopping Cart</h2>
+
+        <p>Review your selected products before purchase.</p>
+
+    </div>
+
+
+    {% if cart_items %}
+
+    <div class="cart-layout">
+
+        <!-- CART PRODUCTS -->
+
+        <section class="cart-products" id="cartProductList">
+
+            <h3 class="cart-section-title">
+
+                Your Items (<span id="itemCount">{{ cart_items|length }}</span>)
+
+            </h3>
+
+
+            {% for item in cart_items %}
+
+            <div class="cart-product" data-item-id="{{ item.id }}">
+
+                <img
+                    src="{% static 'shop/images/' %}{{ item.product_image }}"
+                    class="cart-product-image"
+                    alt="{{ item.product_name }}"
+                >
+
+
+                <div class="cart-product-info">
+
+                    <h4>{{ item.product_name }}</h4>
+
+                    <p>SnapCart Product</p>
+
+
+                    <div class="quantity-control">
+
+                        <button type="button"
+                                onclick="changeQuantity(this, -1)"
+                                aria-label="Decrease quantity">
+
+                            −
+
+                        </button>
+
+
+                        <span class="quantity-value">{{ item.quantity }}</span>
+
+
+                        <button type="button"
+                                onclick="changeQuantity(this, 1)"
+                                aria-label="Increase quantity">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="remove-item"
+                            onclick="openDeletePopup(this)">
+
+                        <i class="bi bi-trash"></i>
+                        Remove
+
+                    </button>
+
+                </div>
+
+
+                <div class="cart-product-price">
+
+                    ₹<span class="subtotal"
+                           data-price="{{ item.price }}">
+
+                        {{ item.price|floatformat:2 }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <a href="{% url 'home' %}" class="continue-shopping">
+
+                <i class="bi bi-arrow-left"></i>
+                Continue Shopping
+
+            </a>
+
+        </section>
+
+
+        <!-- CART SUMMARY -->
+
+        <aside class="cart-summary">
+
+            <h3 class="cart-section-title">
+                Cart Summary
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>Products</span>
+
+                <strong id="summaryCount">
+                    {{ cart_items|length }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Delivery</span>
+
+                <strong>Calculated at purchase</strong>
+
+            </div>
+
+
+            <div class="summary-row summary-total">
+
+                <span>Total</span>
+
+                <span>
+                    ₹<span id="cartTotal">{{ cart_total|floatformat:2 }}</span>
+                </span>
+
+            </div>
+
+
+            <button type="button"
+        class="cart-checkout-btn"
+        onclick="window.location.href='{% url 'checkout' %}'">
+
+    <i class="bi bi-bag-check"></i>
+    Proceed to Checkout
+
+</button>
+
+
+            <p class="checkout-note">
+                Purchase and order confirmation will be available once checkout is connected.
+            </p>
+
+
+            <p class="text-muted text-center mt-3 mb-0"
+               style="font-size:12px;">
+
+                <i class="bi bi-shield-check"></i>
+                Your cart is saved to your account.
+
+            </p>
+
+        </aside>
+
+    </div>
+
+
+    {% else %}
+
+    <!-- EMPTY CART -->
+
+    <div class="cart-products cart-empty">
+
+        <i class="bi bi-cart3"></i>
+
+        <h3>Your Cart is Empty</h3>
+
+        <p>You haven't added any products to your cart yet.</p>
+
+        <a href="{% url 'home' %}">
+            Start Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</main>
+
+
+<!-- =================================
+     CSRF TOKEN
+================================= -->
+
+<form id="csrfForm" style="display:none;">
+
+    {% csrf_token %}
+
+</form>
+
+
+<!-- =================================
+     DELETE CONFIRMATION POPUP
+================================= -->
+
+<div class="delete-overlay" id="deleteOverlay">
+
+    <div class="delete-modal">
+
+        <div class="delete-modal-icon">
+
+            <i class="bi bi-trash3"></i>
+
+        </div>
+
+
+        <h4>Remove Item?</h4>
+
+
+        <p>
+            Are you sure you want to remove this product from your shopping cart?
+        </p>
+
+
+        <div class="delete-modal-buttons">
+
+            <button type="button"
+                    class="cancel-delete"
+                    onclick="closeDeletePopup()">
+
+                Cancel
+
+            </button>
+
+
+            <button type="button"
+                    class="confirm-delete"
+                    id="confirmDeleteButton"
+                    onclick="confirmRemoveItem()">
+
+                Delete Item
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     CART TOAST
+================================= -->
+
+<div class="cart-toast" id="cartToast">
+
+    <div class="cart-toast-icon" id="cartToastIcon">
+
+        <i class="bi bi-check-lg"></i>
+
+    </div>
+
+
+    <div class="cart-toast-content">
+
+        <strong id="cartToastHeading">
+            Updated Successfully
+        </strong>
+
+        <span id="cartToastMessage">
+            Your cart has been updated.
+        </span>
+
+    </div>
+
+
+    <button type="button"
+            class="cart-toast-close"
+            onclick="closeCartToast()"
+            aria-label="Close">
+
+        <i class="bi bi-x"></i>
+
+    </button>
+
+</div>
+
+
+<script>
+
+/* =================================
+   CSRF TOKEN
+================================= */
+
+function getCSRFToken() {
+
+    const csrfInput = document.querySelector(
+        '#csrfForm [name="csrfmiddlewaretoken"]'
+    );
+
+    return csrfInput ? csrfInput.value : '';
+
+}
+
+
+/* =================================
+   NAVBAR COUNT
+================================= */
+
+function updateNavbarCount(count) {
+
+    document.querySelectorAll('.cart-count').forEach(element => {
+
+        element.textContent = count;
+
+    });
+
+    document.dispatchEvent(
+        new CustomEvent('cart:updated', {
+            detail: {
+                count: count
+            }
+        })
+    );
+
+}
+
+
+/* =================================
+   UPDATE TOTAL
+================================= */
+
+function updateCartTotal(total) {
+
+    const totalElement = document.getElementById('cartTotal');
+
+    if (totalElement) {
+
+        totalElement.textContent = Number(total).toLocaleString(
+            'en-IN',
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+
+    }
+
+}
+
+
+/* =================================
+   CART API REQUEST
+================================= */
+
+async function sendCartRequest(url, itemId, quantity = null) {
+
+    const formData = new FormData();
+
+    formData.append('item_id', itemId);
+
+
+    if (quantity !== null) {
+
+        formData.append('quantity', quantity);
+
+    }
+
+
+    const response = await fetch(url, {
+
+        method: 'POST',
+
+        headers: {
+
+            'X-CSRFToken': getCSRFToken()
+
+        },
+
+        body: formData,
+
+        credentials: 'same-origin'
+
+    });
+
+
+    const data = await response.json();
+
+
+    if (response.status === 401) {
+
+        window.location.href = "{% url 'signin' %}";
+
+        throw new Error('Please sign in again.');
+
+    }
+
+
+    if (!response.ok || !data.success) {
+
+        throw new Error(data.message || 'Cart update failed.');
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =================================
+   CHANGE QUANTITY
+================================= */
+
+async function changeQuantity(button, change) {
+
+    const product = button.closest('.cart-product');
+
+    const quantityElement =
+        product.querySelector('.quantity-value');
+
+
+    const currentQuantity =
+        Number(quantityElement.textContent);
+
+
+    const newQuantity =
+        currentQuantity + change;
+
+
+    if (newQuantity < 1 || newQuantity > 99) {
+
+        return;
+
+    }
+
+
+    const buttons =
+        product.querySelectorAll('.quantity-control button');
+
+
+    buttons.forEach(element => {
+
+        element.disabled = true;
+
+    });
+
+
+    try {
+
+        const data = await sendCartRequest(
+
+            "{% url 'update_cart_item' %}",
+
+            product.dataset.itemId,
+
+            newQuantity
+
+        );
+
+
+        quantityElement.textContent = data.quantity;
+
+
+        const price = Number(
+
+            product.querySelector('.subtotal').dataset.price
+
+        );
+
+
+        product.querySelector('.subtotal').textContent =
+
+            (price * data.quantity).toFixed(2);
+
+
+        updateCartTotal(data.total);
+
+        updateNavbarCount(data.cart_count);
+
+
+        showCartToast(
+            'Quantity updated successfully.',
+            'Cart Updated',
+            'success'
+        );
+
+    }
+
+
+    catch (error) {
+
+        showCartToast(
+            error.message,
+            'Unable to Update',
+            'error'
+        );
+
+    }
+
+
+    finally {
+
+        buttons.forEach(element => {
+
+            element.disabled = false;
+
+        });
+
+    }
+
+}
+
+
+/* =================================
+   DELETE CONFIRMATION
+================================= */
+
+let selectedCartProduct = null;
+
+let selectedRemoveButton = null;
+
+
+function openDeletePopup(button) {
+
+    selectedCartProduct =
+        button.closest('.cart-product');
+
+    selectedRemoveButton = button;
+
+
+    document.getElementById('deleteOverlay')
+        .classList.add('show');
+
+}
+
+
+function closeDeletePopup() {
+
+    document.getElementById('deleteOverlay')
+        .classList.remove('show');
+
+
+    selectedCartProduct = null;
+
+    selectedRemoveButton = null;
+
+}
+
+
+/* =================================
+   CONFIRM REMOVE ITEM
+================================= */
+
+async function confirmRemoveItem() {
+
+    if (!selectedCartProduct || !selectedRemoveButton) {
+
+        return;
+
+    }
+
+
+    const product = selectedCartProduct;
+
+    const button = selectedRemoveButton;
+
+
+    const confirmButton =
+        document.getElementById('confirmDeleteButton');
+
+
+    confirmButton.disabled = true;
+
+    confirmButton.textContent = 'Deleting...';
+
+
+    try {
+
+        const data = await sendCartRequest(
+
+            "{% url 'remove_cart_item' %}",
+
+            product.dataset.itemId
+
+        );
+
+
+        product.remove();
+
+
+        updateCartTotal(data.total);
+
+        updateNavbarCount(data.cart_count);
+
+
+        const remainingProducts =
+            document.querySelectorAll('.cart-product').length;
+
+
+        document.getElementById('itemCount').textContent =
+            remainingProducts;
+
+
+        document.getElementById('summaryCount').textContent =
+            remainingProducts;
+
+
+        closeDeletePopup();
+
+
+        showCartToast(
+            'Product removed from your cart.',
+            'Item Removed',
+            'success'
+        );
+
+
+        if (remainingProducts === 0) {
+
+            setTimeout(function() {
+
+                window.location.reload();
+
+            }, 900);
+
+        }
+
+    }
+
+
+    catch (error) {
+
+        closeDeletePopup();
+
+        showCartToast(
+            error.message,
+            'Unable to Remove',
+            'error'
+        );
+
+    }
+
+
+    finally {
+
+        confirmButton.disabled = false;
+
+        confirmButton.textContent = 'Delete Item';
+
+    }
+
+}
+
+
+/* =================================
+   CART TOAST
+================================= */
+
+let cartToastTimer;
+
+
+function showCartToast(message, heading, type = 'success') {
+
+    const toast = document.getElementById('cartToast');
+
+    const iconBox =
+        document.getElementById('cartToastIcon');
+
+
+    document.getElementById('cartToastHeading').textContent =
+        heading;
+
+
+    document.getElementById('cartToastMessage').textContent =
+        message;
+
+
+    if (type === 'error') {
+
+        iconBox.classList.add('error');
+
+        iconBox.innerHTML =
+            '<i class="bi bi-exclamation-lg"></i>';
+
+    }
+
+    else {
+
+        iconBox.classList.remove('error');
+
+        iconBox.innerHTML =
+            '<i class="bi bi-check-lg"></i>';
+
+    }
+
+
+    toast.classList.add('show');
+
+
+    clearTimeout(cartToastTimer);
+
+
+    cartToastTimer = setTimeout(function() {
+
+        closeCartToast();
+
+    }, 3000);
+
+}
+
+
+function closeCartToast() {
+
+    document.getElementById('cartToast')
+        .classList.remove('show');
+
+
+    clearTimeout(cartToastTimer);
+
+}
+
+
+/* =================================
+   CLOSE POPUP ON OUTSIDE CLICK
+================================= */
+
+document.getElementById('deleteOverlay')
+    .addEventListener('click', function(event) {
+
+        if (event.target === this) {
+
+            closeDeletePopup();
+
+        }
+
+    });
+
+
+/* =================================
+   ESCAPE KEY
+================================= */
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+
+        closeDeletePopup();
+
+        closeCartToast();
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

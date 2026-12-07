@@ -1,0 +1,164 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Search Results | SnapCart{% endblock %}
+
+{% block content %}
+
+<style>
+.search-results-page {
+    min-height: 70vh;
+    padding: 35px 5%;
+    background: #F3F4F6;
+}
+
+.search-results-heading {
+    color: #232F3E;
+    margin-bottom: 25px;
+}
+
+.search-results-heading h2 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.search-results-heading p {
+    color: #687386;
+}
+
+.search-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.search-product-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.search-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.09);
+}
+
+.search-product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    padding: 12px;
+    background: #fff;
+}
+
+.search-product-info {
+    padding: 15px;
+}
+
+.search-product-info h5 {
+    color: #232F3E;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.search-product-category {
+    color: #687386;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.search-product-price {
+    color: #B12704;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.search-empty {
+    background: white;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 10px;
+    color: #687386;
+}
+
+.search-empty h4 {
+    color: #232F3E;
+}
+
+@media (max-width: 576px) {
+    .search-results-page {
+        padding: 25px 15px;
+    }
+
+    .search-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .search-product-card img {
+        height: 160px;
+    }
+}
+</style>
+
+<section class="search-results-page">
+
+    <div class="search-results-heading">
+        <h2>Search Results</h2>
+
+        {% if query %}
+            <p>Results for: <strong>{{ query }}</strong></p>
+        {% else %}
+            <p>All available products</p>
+        {% endif %}
+
+        <p>{{ products|length }} product(s) found</p>
+    </div>
+
+    {% if products %}
+
+        <div class="search-products-grid">
+
+            {% for product in products %}
+
+                <div class="search-product-card">
+
+                    <img src="{% static 'shop/images/' %}{{ product.image }}"
+                         alt="{{ product.name }}"
+                         loading="lazy">
+
+                    <div class="search-product-info">
+
+                        <h5>{{ product.name }}</h5>
+
+                        <p class="search-product-category">
+                            {{ product.category }}
+                        </p>
+
+                        <div class="search-product-price">
+                            ₹{{ product.price }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="search-empty">
+            <h4>No products found</h4>
+            <p>Try searching with another product name or category.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,266 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy | SnapCart{% endblock %}
+
+{% block content %}
+
+<style>
+.privacy-page {
+    background: #F3F4F6;
+    min-height: 100vh;
+    padding: 45px 20px 70px;
+    color: #232F3E;
+    font-family: Arial, sans-serif;
+}
+
+.privacy-container {
+    max-width: 1050px;
+    margin: auto;
+    background: #FFFFFF;
+    padding: 45px 55px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.privacy-header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 2px solid #E5E7EB;
+    margin-bottom: 30px;
+}
+
+.privacy-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #232F3E;
+    margin-bottom: 12px;
+}
+
+.privacy-header h1 span {
+    color: #FF9900;
+}
+
+.privacy-header p {
+    color: #687386;
+    font-size: 14px;
+}
+
+.privacy-section {
+    margin-bottom: 30px;
+}
+
+.privacy-section h2 {
+    color: #232F3E;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border-left: 4px solid #FF9900;
+    padding-left: 12px;
+}
+
+.privacy-section p,
+.privacy-section li {
+    color: #596579;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacy-section ul {
+    padding-left: 25px;
+}
+
+.privacy-section li {
+    margin-bottom: 7px;
+}
+
+.privacy-contact {
+    background: #F8FAFC;
+    border: 1px solid #E5E7EB;
+    border-radius: 9px;
+    padding: 22px;
+}
+
+.privacy-contact strong {
+    color: #232F3E;
+}
+
+.privacy-footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #E5E7EB;
+    color: #687386;
+    font-size: 13px;
+}
+
+@media(max-width: 576px) {
+    .privacy-page {
+        padding: 25px 12px 45px;
+    }
+
+    .privacy-container {
+        padding: 28px 20px;
+    }
+
+    .privacy-header h1 {
+        font-size: 27px;
+    }
+
+    .privacy-section h2 {
+        font-size: 18px;
+    }
+}
+</style>
+
+<section class="privacy-page">
+
+    <div class="privacy-container">
+
+        <div class="privacy-header">
+            <h1>Privacy <span>Policy</span></h1>
+            <p>
+                Your privacy matters to us. Learn how SnapCart collects,
+                uses and protects your information.
+            </p>
+            <p><strong>Last Updated:</strong> December 7, 2026</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>1. Introduction</h2>
+            <p>
+                Welcome to SnapCart. We respect your privacy and are committed
+                to protecting the personal information you share with us
+                while using our website.
+            </p>
+            <p>
+                This Privacy Policy explains what information may be collected,
+                how it is used and how it is handled when you use SnapCart.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>2. Information We Collect</h2>
+            <p>When you use SnapCart, we may collect the following information:</p>
+            <ul>
+                <li>Name and email address.</li>
+                <li>Phone number and delivery address.</li>
+                <li>Account login information.</li>
+                <li>Products added to your cart and wishlist.</li>
+                <li>Order details and purchase history.</li>
+                <li>Information you provide through customer enquiries.</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>3. How We Use Your Information</h2>
+            <p>We use customer information for purposes such as:</p>
+            <ul>
+                <li>Creating and managing customer accounts.</li>
+                <li>Processing and managing orders.</li>
+                <li>Delivering products to the provided address.</li>
+                <li>Contacting customers about their orders.</li>
+                <li>Providing customer support.</li>
+                <li>Improving website functionality and user experience.</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>4. Payment Information</h2>
+            <p>
+                SnapCart currently supports Cash on Delivery (COD) only.
+                Customers pay for their orders when the products are delivered.
+            </p>
+            <p>
+                We do not currently offer online payment through credit cards,
+                debit cards, UPI or net banking on this website.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>5. Cart and Wishlist Information</h2>
+            <p>
+                We may store information about products you add to your cart
+                or wishlist to provide a convenient shopping experience.
+                This information may be associated with your customer account.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>6. Cookies and Website Usage</h2>
+            <p>
+                SnapCart may use cookies or similar technologies where enabled
+                to maintain website functionality, support login sessions and
+                improve the browsing experience.
+            </p>
+            <p>
+                You can manage cookies through your browser settings.
+                Disabling certain cookies may affect some website features.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>7. Information Sharing</h2>
+            <p>
+                We do not sell customers' personal information.
+                Information may be shared only when reasonably necessary
+                to operate the service, fulfil orders, provide delivery,
+                respond to lawful requests or protect the rights and security
+                of SnapCart and its users.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>8. Data Security</h2>
+            <p>
+                We take reasonable measures to protect customer information
+                against unauthorized access, alteration, disclosure or loss.
+                However, no method of electronic storage or internet
+                transmission can be guaranteed to be completely secure.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>9. Customer Rights</h2>
+            <p>
+                Subject to applicable laws, customers may request access to,
+                correction of or deletion of their personal information.
+                Some information may need to be retained where required
+                for legal or legitimate business purposes.
+            </p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>10. Changes to This Privacy Policy</h2>
+            <p>
+                We may update this Privacy Policy when our website features
+                or practices change. Any updated version will be published
+                on this page with a revised update date.
+            </p>
+        </div>
+
+        <div class="privacy-section privacy-contact">
+            <h2>11. Contact Us</h2>
+            <p>
+                If you have questions or concerns about this Privacy Policy,
+                please contact us through our SnapCart Contact Us page.
+            </p>
+            <p>
+                <strong>Website:</strong> SnapCart
+            </p>
+            <a href="{% url 'contact' %}"
+               style="color:#B66A00;font-weight:700;text-decoration:none;">
+                Contact Customer Support
+            </a>
+        </div>
+
+        <div class="privacy-footer">
+            © 2026 SnapCart. All Rights Reserved.
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

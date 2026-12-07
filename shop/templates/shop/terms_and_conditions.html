@@ -1,0 +1,350 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Terms & Conditions | SnapCart{% endblock %}
+
+{% block content %}
+
+<style>
+.terms-page {
+    background: #F3F4F6;
+    min-height: 100vh;
+    padding: 45px 20px 70px;
+    color: #232F3E;
+    font-family: Arial, sans-serif;
+}
+
+.terms-container {
+    max-width: 1050px;
+    margin: auto;
+    background: #FFFFFF;
+    padding: 45px 55px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.terms-header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 2px solid #E5E7EB;
+    margin-bottom: 30px;
+}
+
+.terms-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #232F3E;
+    margin-bottom: 12px;
+}
+
+.terms-header h1 span {
+    color: #FF9900;
+}
+
+.terms-header p {
+    color: #687386;
+    font-size: 14px;
+}
+
+.terms-section {
+    margin-bottom: 30px;
+}
+
+.terms-section h2 {
+    color: #232F3E;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border-left: 4px solid #FF9900;
+    padding-left: 12px;
+}
+
+.terms-section p,
+.terms-section li {
+    color: #596579;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.terms-section ul {
+    padding-left: 25px;
+}
+
+.terms-section li {
+    margin-bottom: 7px;
+}
+
+.terms-highlight {
+    background: #FFF8EC;
+    border: 1px solid #FFE0A8;
+    border-radius: 9px;
+    padding: 22px;
+}
+
+.terms-highlight strong {
+    color: #232F3E;
+}
+
+.terms-contact {
+    background: #F8FAFC;
+    border: 1px solid #E5E7EB;
+    border-radius: 9px;
+    padding: 22px;
+}
+
+.terms-footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #E5E7EB;
+    color: #687386;
+    font-size: 13px;
+}
+
+@media(max-width: 576px) {
+    .terms-page {
+        padding: 25px 12px 45px;
+    }
+
+    .terms-container {
+        padding: 28px 20px;
+    }
+
+    .terms-header h1 {
+        font-size: 27px;
+    }
+
+    .terms-section h2 {
+        font-size: 18px;
+    }
+}
+</style>
+
+<section class="terms-page">
+
+    <div class="terms-container">
+
+        <div class="terms-header">
+            <h1>Terms <span>& Conditions</span></h1>
+
+            <p>
+                Please read these terms carefully before using
+                the SnapCart online shopping website.
+            </p>
+
+            <p>
+                <strong>Last Updated:</strong> December 7, 2026
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>1. Introduction</h2>
+
+            <p>
+                Welcome to SnapCart. These Terms and Conditions
+                explain the rules for accessing and using our
+                online shopping website.
+            </p>
+
+            <p>
+                By accessing or using SnapCart, you agree to
+                follow these terms and applicable laws.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>2. User Account</h2>
+
+            <ul>
+                <li>Customers should provide accurate registration information.</li>
+                <li>Customers are responsible for keeping their login credentials secure.</li>
+                <li>Please inform us if you suspect unauthorized account access.</li>
+                <li>SnapCart may restrict accounts involved in misuse or fraudulent activity, subject to applicable law.</li>
+            </ul>
+        </div>
+
+        <div class="terms-section">
+            <h2>3. Product Information</h2>
+
+            <p>
+                We make reasonable efforts to display product descriptions,
+                images, prices and availability accurately.
+            </p>
+
+            <p>
+                Product colours and appearance may vary slightly depending
+                on screen settings and photography.
+            </p>
+
+            <p>
+                Product availability may change without prior notice.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>4. Pricing and Offers</h2>
+
+            <p>
+                Product prices are displayed on the SnapCart website
+                in Indian Rupees (INR).
+            </p>
+
+            <p>
+                Any applicable delivery charges or other additional
+                charges will be communicated during checkout.
+            </p>
+
+            <p>
+                Offers and discounts may be subject to specific conditions
+                and availability.
+            </p>
+        </div>
+
+        <div class="terms-section terms-highlight">
+            <h2>5. Payment Method – Cash on Delivery</h2>
+
+            <p>
+                <strong>
+                    SnapCart currently supports Cash on Delivery (COD) only.
+                </strong>
+            </p>
+
+            <ul>
+                <li>Customers pay for their order when it is delivered.</li>
+                <li>Please keep the required payment amount ready at delivery.</li>
+                <li>Online payment methods are currently unavailable.</li>
+                <li>Order processing and delivery are subject to confirmation and availability.</li>
+            </ul>
+        </div>
+
+        <div class="terms-section">
+            <h2>6. Order Confirmation</h2>
+
+            <p>
+                Placing an order through SnapCart does not automatically
+                guarantee acceptance. Orders may require verification
+                and confirmation.
+            </p>
+
+            <p>
+                Customers should check their product selection, quantity,
+                phone number and delivery address before submitting an order.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>7. Order Cancellation</h2>
+
+            <p>
+                Customers who wish to cancel an order should contact
+                SnapCart customer support as soon as possible.
+            </p>
+
+            <p>
+                Cancellation requests may depend on the order's processing
+                and dispatch status and applicable consumer rights.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>8. Shipping and Delivery</h2>
+
+            <ul>
+                <li>Orders will be delivered to the address provided during checkout.</li>
+                <li>Customers should provide a valid phone number and complete address.</li>
+                <li>Delivery estimates may vary depending on location and availability.</li>
+                <li>Customers may be contacted regarding delivery arrangements.</li>
+            </ul>
+
+            <p>
+                Delivery timelines are estimates and may be affected
+                by circumstances outside our reasonable control.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>9. Returns and Refunds</h2>
+
+            <p>
+                Customers should contact SnapCart support if a product
+                is damaged, defective, incorrect or otherwise eligible
+                for return under the applicable return policy.
+            </p>
+
+            <p>
+                Return, replacement and refund requests will be handled
+                according to the applicable product conditions and
+                consumer protection laws.
+            </p>
+
+            <p>
+                Since SnapCart currently offers Cash on Delivery only,
+                any eligible refund arrangements will be communicated
+                directly to the customer.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>10. Acceptable Website Usage</h2>
+
+            <p>Customers agree not to:</p>
+
+            <ul>
+                <li>Use the website for unlawful activities.</li>
+                <li>Submit false or misleading order information.</li>
+                <li>Attempt unauthorized access to website systems.</li>
+                <li>Disrupt or misuse website services.</li>
+            </ul>
+        </div>
+
+        <div class="terms-section">
+            <h2>11. Intellectual Property</h2>
+
+            <p>
+                Website content, branding, design elements, text and
+                other materials may be protected by applicable
+                intellectual property laws.
+            </p>
+
+            <p>
+                They may not be copied, reproduced or commercially
+                used without appropriate permission.
+            </p>
+        </div>
+
+        <div class="terms-section">
+            <h2>12. Changes to These Terms</h2>
+
+            <p>
+                SnapCart may update these Terms and Conditions when
+                website features, services or applicable requirements change.
+                Updated terms will be published on this page.
+            </p>
+        </div>
+
+        <div class="terms-section terms-contact">
+            <h2>13. Contact Us</h2>
+
+            <p>
+                If you have questions about these Terms and Conditions,
+                please contact our customer support team.
+            </p>
+
+            <p><strong>Website:</strong> SnapCart</p>
+
+            <a href="{% url 'contact' %}"
+               style="color:#B66A00;font-weight:700;text-decoration:none;">
+                Contact Customer Support
+            </a>
+        </div>
+
+        <div class="terms-footer">
+            © 2026 SnapCart. All Rights Reserved.
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

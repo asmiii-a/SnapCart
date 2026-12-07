@@ -1,0 +1,879 @@
+
+/* =====================================================
+   SNAPCART - KURTHI PAGE
+===================================================== */
+
+body {
+    background: #e3e6e6;
+}
+
+/* ================= MAIN SECTION ================= */
+
+.kurthi-main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+/* ================= HEADER ================= */
+
+.kurthi-header {
+    background: #ffffff;
+    padding: 22px 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    border: 1px solid #e3e7eb;
+}
+
+.kurthi-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.kurthi-heading-group > div {
+    min-width: 0;
+}
+
+.kurthi-header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: #17202a;
+}
+
+.kurthi-header p {
+    margin: 6px 0 0;
+    color: #666666;
+}
+
+/* ================= PREMIUM WHITE BACK ARROW ================= */
+
+.kurthi-heading-group .back-main {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff !important;
+    color: #263445 !important;
+
+    border: 1px solid #e5e7eb !important;
+    border-radius: 50% !important;
+
+    font-size: 19px !important;
+    text-decoration: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07) !important;
+
+    flex-shrink: 0;
+
+    transition: all 0.25s ease;
+}
+
+.kurthi-heading-group .back-main:hover {
+    background: #f8fafc !important;
+    color: #111827 !important;
+
+    border-color: #cbd5e1 !important;
+
+    transform: translateX(-3px);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* ================= SORT ================= */
+
+.kurthi-filter {
+    width: 190px;
+    min-width: 150px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #aaaaaa;
+    border-radius: 8px;
+
+    background: #ffffff;
+    font-size: 15px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.kurthi-filter:focus {
+    border-color: #182433;
+    box-shadow: 0 0 0 3px rgba(24, 36, 51, 0.08);
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.kurthi-card {
+    background: #ffffff;
+    border: 1px solid #e3e7eb;
+    border-radius: 14px;
+
+    overflow: hidden;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.kurthi-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= IMAGE ================= */
+
+.kurthi-image-box {
+    height: 310px;
+
+    position: relative;
+    background: #f7f8fa;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.kurthi-image-box img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.3s ease;
+}
+
+.kurthi-card:hover .kurthi-image-box img {
+    transform: scale(1.04);
+}
+
+/* ================= DISCOUNT ================= */
+
+.kurthi-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    z-index: 2;
+
+    background: #cc0c39;
+    color: #ffffff;
+
+    padding: 5px 9px;
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ================= WISHLIST ================= */
+
+.wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    z-index: 3;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.wishlist:hover {
+    transform: scale(1.08);
+}
+
+.wishlist.active {
+    color: #e91e63;
+}
+
+/* ================= PRODUCT DETAILS ================= */
+
+.kurthi-body {
+    padding: 18px;
+    flex: 1;
+}
+
+.kurthi-body h5 {
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #17202a;
+
+    margin-bottom: 10px;
+    min-height: 42px;
+}
+
+/* ================= RATING ================= */
+
+.kurthi-rating {
+    color: #f08804;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.kurthi-rating span {
+    color: #007185;
+    margin-left: 5px;
+}
+
+/* ================= PRICE ================= */
+
+.kurthi-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 5px;
+}
+
+.kurthi-price::first-letter {
+    font-size: 18px;
+}
+
+/* ================= DELIVERY ================= */
+
+.delivery {
+    color: #007185;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+/* ================= ADD TO CART ================= */
+
+.kurthi-add-cart {
+    width: 100%;
+    border: none;
+
+    background: #ffd814;
+    color: #111111;
+
+    padding: 10px 14px;
+    border-radius: 20px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.kurthi-add-cart:hover {
+    background: #f7ca00;
+}
+
+/* ================= BACK TO TOP ================= */
+
+.back-to-top {
+    background: #37475a;
+    color: #ffffff;
+
+    text-align: center;
+    padding: 16px;
+
+    margin-top: 30px;
+
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.back-to-top:hover {
+    background: #485769;
+}
+
+/* =====================================================
+   PREMIUM SNAPCART FOOTER
+===================================================== */
+
+.premium-footer {
+    background: #182433;
+    color: #ffffff;
+
+    padding: 55px 0 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-main {
+    padding-bottom: 30px;
+}
+
+/* BRAND */
+
+.footer-logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.footer-logo span {
+    color: #ff9900;
+}
+
+.footer-description {
+    color: #b8c3d0;
+    font-size: 14px;
+    line-height: 1.8;
+
+    max-width: 340px;
+    margin-bottom: 20px;
+}
+
+/* HEADINGS */
+
+.footer-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.footer-heading::after {
+    content: "";
+    display: block;
+
+    width: 35px;
+    height: 3px;
+
+    background: #ff9900;
+    margin-top: 9px;
+
+    border-radius: 5px;
+}
+
+/* SOCIAL ICONS */
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #263749;
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+    background: #ff9900;
+    color: #182433;
+    transform: translateY(-4px);
+}
+
+/* ACCOUNT BUTTONS */
+
+.footer-account {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 220px;
+}
+
+.footer-signup,
+.footer-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.footer-signup {
+    background: #ff9900;
+    color: #182433;
+    border: 1px solid #ff9900;
+}
+
+.footer-signup:hover {
+    background: #ffc04d;
+    border-color: #ffc04d;
+    transform: translateY(-2px);
+}
+
+.footer-login {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #718096;
+}
+
+.footer-login:hover {
+    background: #ffffff;
+    color: #182433;
+    border-color: #ffffff;
+}
+
+/* CONTACT LINKS */
+
+.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 17px;
+
+    color: #cbd5e1;
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.footer-contact i {
+    font-size: 19px;
+    color: #ff9900;
+
+    width: 22px;
+    text-align: center;
+}
+
+.footer-contact:hover {
+    color: #ff9900;
+    transform: translateX(4px);
+}
+
+/* DIVIDER */
+
+.footer-divider {
+    border-top: 1px solid #39495a;
+    margin: 15px 0 20px;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #aeb9c6;
+    font-size: 13px;
+    margin: 0;
+}
+
+.footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-legal a {
+    color: #aeb9c6;
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.footer-legal a:hover {
+    color: #ff9900;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 991.98px) {
+
+    .kurthi-main {
+        padding: 22px 16px;
+    }
+
+    .kurthi-image-box {
+        height: 250px;
+    }
+
+    .kurthi-body {
+        padding: 14px;
+    }
+
+    .kurthi-header h1 {
+        font-size: 26px;
+    }
+
+    .premium-footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-main {
+        row-gap: 35px !important;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 767.98px) {
+
+    /* MAIN */
+
+    .kurthi-main {
+        padding: 15px 10px;
+    }
+
+    /* HEADER */
+
+    .kurthi-header {
+        padding: 15px;
+        gap: 13px;
+
+        margin-bottom: 17px;
+        border-radius: 12px;
+    }
+
+    .kurthi-heading-group {
+        gap: 10px;
+    }
+
+    .kurthi-header h1 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    .kurthi-header p {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    /* BACK ARROW */
+
+    .kurthi-heading-group .back-main {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        font-size: 16px !important;
+    }
+
+    /* SORT */
+
+    .kurthi-filter {
+        width: 135px;
+        min-width: 0;
+        max-width: 135px;
+
+        height: 36px;
+        padding: 6px 8px;
+
+        font-size: 12px;
+        border-radius: 7px;
+
+        align-self: flex-end;
+    }
+
+    /* TWO PRODUCTS PER ROW */
+
+    #productContainer {
+        --bs-gutter-x: 10px;
+        --bs-gutter-y: 12px;
+    }
+
+    .product-item {
+        display: flex;
+    }
+
+    .kurthi-card {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    /* IMAGE */
+
+    .kurthi-image-box {
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+    .kurthi-badge {
+        top: 7px;
+        left: 7px;
+
+        padding: 4px 6px;
+        font-size: 10px;
+        border-radius: 4px;
+    }
+
+    /* WISHLIST */
+
+    .wishlist {
+        top: 7px;
+        right: 7px;
+
+        width: 30px;
+        height: 30px;
+
+        font-size: 16px;
+    }
+
+    /* DETAILS */
+
+    .kurthi-body {
+        padding: 10px 9px;
+
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kurthi-body h5 {
+        font-size: 13px;
+        line-height: 1.4;
+
+        min-height: 36px;
+        margin-bottom: 5px;
+    }
+
+    /* RATING */
+
+    .kurthi-rating {
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .kurthi-rating span {
+        margin-left: 2px;
+    }
+
+    /* PRICE */
+
+    .kurthi-price {
+        font-size: 18px;
+        margin-bottom: 3px;
+    }
+
+    .kurthi-price::first-letter {
+        font-size: 14px;
+    }
+
+    /* DELIVERY */
+
+    .delivery {
+        font-size: 11px;
+        margin-bottom: 9px;
+    }
+
+    /* CART BUTTON */
+
+    .kurthi-add-cart {
+        padding: 8px 5px;
+        font-size: 12px;
+
+        border-radius: 16px;
+        margin-top: auto;
+    }
+
+    /* BACK TO TOP */
+
+    .back-to-top {
+        padding: 13px;
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    .premium-footer {
+        padding: 35px 0 18px;
+    }
+
+    .footer-main {
+        text-align: center;
+    }
+
+    .footer-logo {
+        font-size: 30px;
+    }
+
+    .footer-description {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 400px;
+    }
+
+    .footer-heading::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-account {
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+    }
+
+    .footer-contact {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-legal {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .footer a:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .kurthi-main {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .kurthi-header {
+        padding: 12px 10px;
+    }
+
+    .kurthi-header h1 {
+        font-size: 18px;
+    }
+
+    .kurthi-header p {
+        font-size: 10px;
+    }
+
+    .kurthi-heading-group .back-main {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+
+    .kurthi-filter {
+        width: 120px;
+        max-width: 120px;
+        font-size: 11px;
+    }
+
+    .kurthi-body {
+        padding: 8px 7px;
+    }
+
+    .kurthi-body h5 {
+        font-size: 12px;
+    }
+
+    .kurthi-price {
+        font-size: 16px;
+    }
+
+    .kurthi-add-cart {
+        font-size: 11px;
+        padding: 7px 3px;
+    }
+
+    .footer-logo {
+        font-size: 27px;
+    }
+
+    .footer-legal {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-description {
+        font-size: 13px;
+    }
+
+}
+/* MOBILE - 2 PRODUCT COLUMNS */
+
+@media (max-width: 576px) {
+
+    .products-grid,
+    .product-grid,
+    .products-container {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+}

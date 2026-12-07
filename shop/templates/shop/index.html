@@ -1,0 +1,836 @@
+
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}SnapCart | Home{% endblock %}
+
+{% block content %}
+
+{% block back_to_top %}{% endblock %}
+
+<section class="hero-section">
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Shopping">
+
+                <div class="carousel-caption">
+                    <h1>Big Shopping Festival</h1>
+                    <p>Discover amazing products at great prices.</p>
+                    <button class="btn btn-warning">Shop Now</button>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Electronics">
+
+                <div class="carousel-caption">
+                    <h1>Upgrade Your Technology</h1>
+                    <p>Find laptops, phones, headphones and more.</p>
+                    <button class="btn btn-warning">Explore Electronics</button>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80" class="d-block w-100" alt="Fashion">
+
+                <div class="carousel-caption">
+                    <h1>Fashion for Everyone</h1>
+                    <p>Refresh your wardrobe with the latest styles.</p>
+                    <button class="btn btn-warning">Shop Fashion</button>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORY OPTIONS -->
+
+<main class="container-fluid px-3 main-content">
+
+    <div class="row g-3 mb-4">
+
+        <!-- FASHION -->
+
+        <div class="col-12 col-md-6 col-lg-3">
+
+            <div class="section-card">
+
+                <h4>Fashion</h4>
+
+                <div class="row g-2">
+
+                    <div class="col-6">
+                        <a href="{% url 'kurthi' %}" class="category-item">
+                            <img src="{% static 'shop/images/sc.jpeg' %}" alt="Kurthi Sets">
+                            <p>Kurthi Sets</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'sarees' %}" class="category-item">
+                            <img src="{% static 'shop/images/kc.jpeg' %}" alt="Sarees">
+                            <p>Sarees</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'shoes' %}" class="category-item">
+                            <img src="{% static 'shop/images/s&s.jpeg' %}" alt="Shoes and sandals">
+                            <p>Shoes & Sandals</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'bag' %}" class="category-item">
+                            <img src="{% static 'shop/images/b.jpeg' %}" alt="Bags">
+                            <p>Bags</p>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENS FASHION -->
+
+        <div class="col-12 col-md-6 col-lg-3">
+
+            <div class="section-card">
+
+                <h4>Mens Fashion</h4>
+
+                <div class="row g-2">
+
+                    <div class="col-6">
+                        <a href="{% url 'menswear' %}" class="category-item">
+                            <img src="{% static 'shop/images/menshirt.jpeg' %}" alt="Menswear">
+                            <p>Men's Wear</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'mensshoes' %}" class="category-item">
+                            <img src="{% static 'shop/images/menshoe.jpeg' %}" alt="Formal shoes">
+                            <p>Formal Shoes</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'watch' %}" class="category-item">
+                            <img src="{% static 'shop/images/watch.jpeg' %}" alt="Watch">
+                            <p>Watches</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'perfume' %}" class="category-item">
+                            <img src="{% static 'shop/images/perfume.jpeg' %}" alt="Perfume">
+                            <p>Perfume</p>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COSMETICS -->
+
+        <div class="col-12 col-md-6 col-lg-3">
+
+            <div class="section-card">
+
+                <h4>Cosmetics</h4>
+
+                <div class="row g-2">
+
+                    <div class="col-6">
+                        <a href="{% url 'skincare' %}" class="category-item">
+                            <img src="{% static 'shop/images/skincare.jpeg' %}" alt="Skin care">
+                            <p>Skin Care</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'lipstick' %}" class="category-item">
+                            <img src="{% static 'shop/images/lipstick.jpeg' %}" alt="Lipsticks">
+                            <p>Lipsticks</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'makeup' %}" class="category-item">
+                            <img src="{% static 'shop/images/concelear.jpeg' %}" alt="Foundation and Concealer">
+                            <p>Foundation and Concealer</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'eye' %}" class="category-item">
+                            <img src="{% static 'shop/images/eyemakeup.jpeg' %}" alt="Eye Makeup">
+                            <p>Eye Makeup</p>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ELECTRONICS AND HOME -->
+
+        <div class="col-12 col-md-6 col-lg-3">
+
+            <div class="section-card">
+
+                <h4>Electronics & Home essentials</h4>
+
+                <div class="row g-2">
+
+                    <div class="col-6">
+                        <a href="{% url 'gadgets' %}" class="category-item">
+                            <img src="{% static 'shop/images/gag.jpeg' %}" alt="Gadgets">
+                            <p>Gadgets</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'laptop' %}" class="category-item">
+                            <img src="{% static 'shop/images/laptop.jpeg' %}" alt="Laptop">
+                            <p>Laptops</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'furniture' %}" class="category-item">
+                            <img src="{% static 'shop/images/Furniture.jpeg' %}" alt="Furniture">
+                            <p>Furnitures</p>
+                        </a>
+                    </div>
+
+                    <div class="col-6">
+                        <a href="{% url 'decors' %}" class="category-item">
+                            <img src="{% static 'shop/images/decors.jpeg' %}" alt="Home decors">
+                            <p>Home Decors</p>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DEALS -->
+
+    <section id="deals" class="deal-banner mb-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+                <span class="deal-title">Today's Deals</span>
+
+                <span class="badge bg-danger ms-2">
+                    Limited Time
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+
+                <a href="{% url 'laptop' %}">
+
+                    <div class="text-center">
+
+                        <img src="{% static 'shop/images/laptopp.jpeg' %}"
+                             class="img-fluid"
+                             style="height:180px; object-fit:contain;"
+                             alt="Laptop">
+
+                        <div>
+                            <span class="discount">25% off</span>
+
+                            <p class="mt-2 mb-0">
+                                Laptop deals
+                            </p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="{% url 'gadgets' %}">
+
+                    <div class="text-center">
+
+                        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=500&q=80"
+                             class="img-fluid"
+                             style="height:180px; object-fit:contain;"
+                             alt="Headphones">
+
+                        <div>
+                            <span class="discount">40% off</span>
+
+                            <p class="mt-2 mb-0">
+                                Headphones
+                            </p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="{% url 'watch' %}">
+
+                    <div class="text-center">
+
+                        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=500&q=80"
+                             class="img-fluid"
+                             style="height:180px; object-fit:contain;"
+                             alt="Smart Watch">
+
+                        <div>
+                            <span class="discount">30% off</span>
+
+                            <p class="mt-2 mb-0">
+                                Watches
+                            </p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-3">
+
+                <a href="{% url 'furniture' %}">
+
+                    <div class="text-center">
+
+                        <img src="{% static 'shop/images/bed.jpeg' %}"
+                             class="img-fluid"
+                             style="height:180px; object-fit:contain;"
+                             alt="Furniture">
+
+                        <div>
+                            <span class="discount">20% off</span>
+
+                            <p class="mt-2 mb-0">
+                                Furnitures
+                            </p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SIGN IN SECTION -->
+
+    <section class="signin-section">
+
+        <p class="mb-1">
+            See personalized recommendations
+        </p>
+
+        {% if request.user.is_authenticated %}
+
+            <p class="fw-semibold mb-2">
+                Welcome back, {{ request.user.first_name|default:request.user.username }}!
+            </p>
+
+        {% else %}
+
+            <a href="{% url 'signin' %}">
+                <button class="signin-btn" type="button">
+                    Sign in
+                </button>
+            </a>
+
+            <p class="small mt-2">
+                New customer?
+                <a href="{% url 'signup' %}">Start here.</a>
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<!-- SNAPCART FOOTER -->
+
+<footer class="premium-footer">
+
+    <div class="container">
+
+        <div class="row gy-4 footer-main">
+
+
+            <!-- BRAND SECTION -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <h2 class="footer-logo">
+                    Snap<span>Cart</span>
+                </h2>
+
+                <p class="footer-description">
+                    Your trusted online shopping destination.
+                    Discover quality products, exclusive collections
+                    and an effortless shopping experience.
+                </p>
+
+                <div class="footer-social">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT SECTION -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <h5 class="footer-heading">
+                    My Account
+                </h5>
+
+                {% if request.user.is_authenticated %}
+
+                    <p class="footer-description">
+                        Welcome back,
+                        {{ request.user.first_name|default:request.user.username }}!
+                        Enjoy shopping with SnapCart.
+                    </p>
+
+                    <div class="footer-account">
+
+                        <a href="#" class="footer-login">
+                            <i class="bi bi-person-circle"></i>
+                            My Account
+                        </a>
+
+                        <form action="{% url 'logout' %}"
+                              method="post">
+
+                            {% csrf_token %}
+
+                            <button type="button"
+                                    class="footer-signup"
+                                    onclick="openLogoutPopup(this)">
+
+                                <i class="bi bi-box-arrow-right"></i>
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="footer-description">
+                        Join SnapCart and enjoy a personalized
+                        shopping experience.
+                    </p>
+
+                    <div class="footer-account">
+
+                        <a href="{% url 'signup' %}" class="footer-signup">
+                            <i class="bi bi-person-plus"></i>
+                            Create Account
+                        </a>
+
+                        <a href="{% url 'signin' %}" class="footer-login">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Sign In
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- CONTACT SECTION -->
+
+            <div class="col-12 col-md-12 col-lg-4">
+
+                <h5 class="footer-heading">
+                    Contact Us
+                </h5>
+
+                <!-- CUSTOMER SUPPORT -->
+
+                <a href="/contact/#customer-support"
+                   class="footer-contact">
+
+                    <i class="bi bi-headset"></i>
+                    <span>Customer Support</span>
+
+                </a>
+
+
+                <!-- EMAIL SUPPORT -->
+
+                <a href="/contact/#email-support"
+                   class="footer-contact">
+
+                    <i class="bi bi-envelope"></i>
+                    <span>Email Support</span>
+
+                </a>
+
+
+                <!-- SEND AN ENQUIRY -->
+
+                <a href="/contact/#send-enquiry"
+                   class="footer-contact">
+
+                    <i class="bi bi-chat-square-text"></i>
+                    <span>Send an Enquiry</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-divider"></div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-content">
+
+                <p>© 2026 SnapCart. All Rights Reserved.</p>
+
+                <div class="footer-legal">
+
+    <a href="{% url 'privacy_policy' %}">
+        Privacy Policy
+    </a>
+
+    <a href="{% url 'terms_and_conditions' %}">
+        Terms & Conditions
+    </a>
+
+</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- CART MODAL -->
+
+<div class="modal fade" id="cartModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    <i class="bi bi-cart3"></i>
+                    Shopping Cart
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div id="cartItems">
+
+                    <p class="text-muted text-center">
+                        Your cart is empty.
+                    </p>
+
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>Total:</strong>
+
+                    <strong id="cartTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Continue Shopping
+
+                </button>
+
+                <button class="btn btn-warning"
+                        onclick="checkout()">
+
+                    Proceed to Checkout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+
+/* =================================
+   DATABASE CART
+================================= */
+
+async function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (!cartItems || !cartTotal) return;
+
+    cartItems.innerHTML = `
+        <p class="text-center text-muted">Loading cart...</p>
+    `;
+
+    try {
+
+        const response = await fetch("{% url 'get_cart_data' %}");
+
+        if (response.status === 401) {
+
+            cartItems.innerHTML = `
+                <p class="text-center">
+                    Please sign in to view your cart.
+                </p>
+            `;
+
+            cartTotal.textContent = "₹0";
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message);
+        }
+
+        document.querySelectorAll(".cart-count").forEach(counter => {
+            counter.textContent = data.cart_count;
+        });
+
+        cartItems.replaceChildren();
+
+        if (data.items.length === 0) {
+
+            cartItems.innerHTML = `
+                <p class="text-muted text-center">
+                    Your cart is empty.
+                </p>
+            `;
+
+            cartTotal.textContent = "₹0";
+            return;
+        }
+
+        data.items.forEach(item => {
+
+            const wrapper = document.createElement("div");
+
+            wrapper.className =
+                "d-flex justify-content-between align-items-center mb-3";
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("strong");
+            name.textContent = item.name;
+
+            const price = document.createElement("div");
+            price.className = "text-muted";
+            price.textContent =
+                "₹" + Number(item.price).toLocaleString("en-IN");
+
+            const quantity = document.createElement("small");
+            quantity.textContent = "Quantity: " + item.quantity;
+
+            details.append(name, price, quantity);
+
+            const subtotal = document.createElement("strong");
+            subtotal.textContent =
+                "₹" + Number(item.subtotal).toLocaleString("en-IN");
+
+            wrapper.append(details, subtotal);
+
+            cartItems.appendChild(wrapper);
+
+        });
+
+        cartTotal.textContent =
+            "₹" + Number(data.total).toLocaleString("en-IN");
+
+    }
+
+    catch (error) {
+
+        console.error("Cart error:", error);
+
+        cartItems.innerHTML = `
+            <p class="text-danger text-center">
+                Unable to load cart. Please try again.
+            </p>
+        `;
+
+    }
+
+}
+
+
+/* =================================
+   SHOW CART MODAL
+================================= */
+
+async function showCart() {
+
+    const modalElement = document.getElementById("cartModal");
+
+    if (!modalElement) return;
+
+    await updateCart();
+
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    modal.show();
+
+}
+
+
+/* =================================
+   CHECKOUT - TEMPORARY
+================================= */
+
+function checkout() {
+
+    alert("Checkout functionality will be connected in the next step.");
+
+}
+
+/* =================================
+   BACK TO TOP
+================================= */
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+</script>
+
+{% endblock %}
